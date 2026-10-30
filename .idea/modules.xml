@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/Grading.iml" filepath="$PROJECT_DIR$/Grading.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Registration and Grading System.iml" filepath="$PROJECT_DIR$/Registration and Grading System.iml" />
     </modules>
   </component>
 </project>
