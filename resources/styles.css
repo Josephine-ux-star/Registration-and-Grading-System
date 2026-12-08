@@ -1,32 +1,50 @@
 .root {
+    /* UMaT colours: change the hex values here to restyle everything */
+    -umat-green: #0b6b3a;
+    -umat-green-dark: #08502b;
+    -umat-gold: #f2b705;
+    -umat-red: #c8102e;
+
     -fx-font-family: "Segoe UI";
     -fx-font-size: 14px;
-    -fx-background-color: #f4f6fb;
+    -fx-background-color: #f5f7f4;
 }
 
 /* ---------- Sidebar ---------- */
 .sidebar {
-    -fx-background-color: #1e2a4a;
+    -fx-background-color: -umat-green-dark;
     -fx-padding: 20 0 20 0;
-    -fx-min-width: 240;
-    -fx-pref-width: 240;
+    -fx-min-width: 260;
+    -fx-pref-width: 260;
 }
 
 .app-title {
     -fx-text-fill: white;
-    -fx-font-size: 18px;
+    -fx-font-size: 26px;
     -fx-font-weight: bold;
 }
 
 .app-subtitle {
-    -fx-text-fill: #9fb0d9;
+    -fx-text-fill: -umat-gold;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.school-name {
+    -fx-text-fill: #cfe5d8;
+    -fx-font-size: 11px;
+}
+
+.motto {
+    -fx-text-fill: -umat-gold;
     -fx-font-size: 12px;
+    -fx-font-style: italic;
 }
 
 .nav-button {
     -fx-background-color: transparent;
     -fx-background-radius: 0;
-    -fx-text-fill: #c9d4f0;
+    -fx-text-fill: #d8eadf;
     -fx-font-size: 14px;
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 12 24 12 24;
@@ -34,25 +52,27 @@
 }
 
 .nav-button:hover {
-    -fx-background-color: #2b3b66;
+    -fx-background-color: -umat-green;
     -fx-text-fill: white;
 }
 
 .nav-button.active {
-    -fx-background-color: #3a56d4;
-    -fx-text-fill: white;
+    -fx-background-color: -umat-green;
+    -fx-text-fill: -umat-gold;
     -fx-font-weight: bold;
+    -fx-border-color: transparent transparent transparent -umat-gold;
+    -fx-border-width: 0 0 0 5;
 }
 
 /* ---------- Pages ---------- */
 .page-title {
     -fx-font-size: 26px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1e2a4a;
+    -fx-text-fill: -umat-green-dark;
 }
 
 .page-subtitle {
-    -fx-text-fill: #6b7a99;
+    -fx-text-fill: #5f6f66;
 }
 
 /* ---------- Cards ---------- */
@@ -60,16 +80,208 @@
     -fx-background-color: white;
     -fx-background-radius: 12;
     -fx-padding: 20;
-    -fx-effect: dropshadow(gaussian, rgba(30, 42, 74, 0.12), 12, 0, 0, 3);
+    -fx-effect: dropshadow(gaussian, rgba(8, 80, 43, 0.14), 12, 0, 0, 3);
 }
 
 .card-number {
     -fx-font-size: 34px;
     -fx-font-weight: bold;
-    -fx-text-fill: #3a56d4;
+    -fx-text-fill: -umat-green;
 }
 
 .card-label {
-    -fx-text-fill: #6b7a99;
+    -fx-text-fill: #5f6f66;
     -fx-font-size: 13px;
+}
+
+/* ---------- Buttons ---------- */
+.primary-button {
+    -fx-background-color: -umat-green;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: -umat-green-dark;
+}
+
+.secondary-button {
+    -fx-background-color: white;
+    -fx-text-fill: -umat-green-dark;
+    -fx-border-color: -umat-green;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #e6f2ea;
+}
+
+.danger-button {
+    -fx-background-color: white;
+    -fx-text-fill: -umat-red;
+    -fx-border-color: -umat-red;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 18 8 18;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #fdeaec;
+}
+
+.secondary-button:disabled, .danger-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* ---------- Search box ---------- */
+.search-field {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #cfd9d2;
+    -fx-padding: 9 12 9 12;
+    -fx-pref-width: 360;
+}
+
+.search-field:focused {
+    -fx-border-color: -umat-green;
+}
+
+/* ---------- Tables ---------- */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #dfe7e1;
+    -fx-border-radius: 12;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -umat-green-dark;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 42;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 40;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #cfe9d9;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -umat-green-dark;
+}
+
+/* ===== Stylish sidebar (overrides the earlier sidebar styles) ===== */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #0b6b3a 0%, #08502b 45%, #063d21 100%);
+    -fx-padding: 0;
+    -fx-min-width: 260;
+    -fx-pref-width: 260;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 14, 0, 3, 0);
+}
+
+.sidebar-header {
+    -fx-padding: 30 20 24 20;
+    -fx-background-color: linear-gradient(to bottom, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.0));
+    -fx-border-color: transparent transparent rgba(242, 183, 5, 0.55) transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.crest-ring {
+    -fx-background-color: linear-gradient(to bottom right, #ffe27a, #f2b705 55%, #b88700);
+    -fx-background-radius: 200;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(242, 183, 5, 0.55), 22, 0.15, 0, 0);
+}
+
+.app-title {
+    -fx-text-fill: white;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.gold-divider {
+    -fx-background-color: linear-gradient(to right, transparent, #f2b705, transparent);
+    -fx-background-radius: 2;
+}
+
+.app-subtitle {
+    -fx-text-fill: -umat-gold;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}
+
+.school-name {
+    -fx-text-fill: #d6eadf;
+    -fx-font-size: 11px;
+    -fx-text-alignment: center;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-text-fill: #d8eadf;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 18 12 18;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: white;
+}
+
+.nav-button.active, .nav-button.active:hover {
+    -fx-background-color: linear-gradient(to right, #f2b705, #f7cd45);
+    -fx-text-fill: #08502b;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.sidebar-footer {
+    -fx-padding: 16 20 20 20;
+    -fx-border-color: rgba(242, 183, 5, 0.35) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.motto {
+    -fx-text-fill: -umat-gold;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}
+
+/* ===== Sidebar icons ===== */
+.nav-icon {
+    -fx-background-color: #cfe5d8;
+}
+
+.nav-button:hover .nav-icon {
+    -fx-background-color: white;
+}
+
+.nav-button.active .nav-icon, .nav-button.active:hover .nav-icon {
+    -fx-background-color: #08502b;
 }

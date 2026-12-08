@@ -13,7 +13,8 @@ import java.util.List;
 public class StudentDao {
 
     public void add(Student s) throws SQLException {
-        String sql = "INSERT INTO students (student_id, name, program, level, email) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO students (student_id, name, program, level, email, award_type) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, s.getStudentId());
@@ -21,19 +22,22 @@ public class StudentDao {
             ps.setString(3, s.getProgram());
             ps.setInt(4, s.getLevel());
             ps.setString(5, s.getEmail());
+            ps.setString(6, s.getAwardType());
             ps.executeUpdate();
         }
     }
 
     public void update(Student s) throws SQLException {
-        String sql = "UPDATE students SET name = ?, program = ?, level = ?, email = ? WHERE student_id = ?";
+        String sql = "UPDATE students SET name = ?, program = ?, level = ?, email = ?, award_type = ? "
+                + "WHERE student_id = ?";
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, s.getName());
             ps.setString(2, s.getProgram());
             ps.setInt(3, s.getLevel());
             ps.setString(4, s.getEmail());
-            ps.setString(5, s.getStudentId());
+            ps.setString(5, s.getAwardType());
+            ps.setString(6, s.getStudentId());
             ps.executeUpdate();
         }
     }
@@ -72,7 +76,8 @@ public class StudentDao {
     }
 
     public List<Student> search(String keyword) throws SQLException {
-        String sql = "SELECT * FROM students WHERE student_id LIKE ? OR name LIKE ? OR program LIKE ? ORDER BY name";
+        String sql = "SELECT * FROM students WHERE student_id LIKE ? OR name LIKE ? OR program LIKE ? "
+                + "ORDER BY name";
         String pattern = "%" + keyword + "%";
         List<Student> list = new ArrayList<>();
         try (Connection c = DatabaseManager.getConnection();
@@ -95,6 +100,7 @@ public class StudentDao {
                 rs.getString("name"),
                 rs.getString("program"),
                 rs.getInt("level"),
-                rs.getString("email"));
+                rs.getString("email"),
+                rs.getString("award_type"));
     }
 }
