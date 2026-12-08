@@ -18,8 +18,8 @@ public class DaoTest {
         students.delete("S001");
         courses.delete("CE 201");
 
-        students.add(new Student("S001", "Ama Mensah", "Computer Engineering", 200, "ama@example.com"));
-        courses.add(new Course("CE 201", "Circuit Theory", 3, 50));
+        students.add(new Student("S001", "Edith Amoah", "Environmental And Safety Engineering", 200, "edith@gmail.com"));
+        courses.add(new Course("CE 201", "Thermodynamics", 3, 50));
 
         System.out.println("All students:");
         for (Student s : students.findAll()) {
@@ -31,7 +31,7 @@ public class DaoTest {
             System.out.println(" - " + c);
         }
 
-        System.out.println("Search 'ama' finds: " + students.search("ama").size() + " student(s)");
+        System.out.println("Search 'edith' finds: " + students.search("edith").size() + " student(s)");
 
         // the database should refuse a duplicate student ID
         try {

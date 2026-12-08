@@ -7,7 +7,7 @@ import java.sql.Statement;
 
 public class DatabaseManager {
 
-    private static final String URL = "jdbc:sqlite:rgs.db";
+    private static final String URL = "jdbc:sqlite:umat.db";
 
     public static Connection getConnection() throws SQLException {
         Connection conn = DriverManager.getConnection(URL);
@@ -26,7 +26,9 @@ public class DatabaseManager {
                     name       TEXT NOT NULL,
                     program    TEXT NOT NULL,
                     level      INTEGER NOT NULL CHECK (level BETWEEN 100 AND 800),
-                    email      TEXT
+                    email      TEXT,
+                    award_type TEXT NOT NULL DEFAULT 'DEGREE'
+                               CHECK (award_type IN ('DEGREE', 'DIPLOMA', 'CERTIFICATE'))
                 )
                 """);
 
@@ -49,14 +51,17 @@ public class DatabaseManager {
                 )
                 """);
 
+            // UMaT assessment: continuous assessment 30 + attendance 10 + exam 60 = 100
             st.execute("""
                 CREATE TABLE IF NOT EXISTS enrollments (
-                    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-                    student_id  TEXT NOT NULL,
-                    course_code TEXT NOT NULL,
-                    semester    TEXT NOT NULL,
-                    class_score REAL CHECK (class_score BETWEEN 0 AND 40),
-                    exam_score  REAL CHECK (exam_score BETWEEN 0 AND 60),
+                    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+                    student_id       TEXT NOT NULL,
+                    course_code      TEXT NOT NULL,
+                    semester         TEXT NOT NULL,
+                    ca_score         REAL CHECK (ca_score BETWEEN 0 AND 30),
+                    attendance_score REAL CHECK (attendance_score BETWEEN 0 AND 10),
+                    exam_score       REAL CHECK (exam_score BETWEEN 0 AND 60),
+                    status           TEXT CHECK (status IN ('I', 'I*', 'I#')),
                     UNIQUE (student_id, course_code, semester),
                     FOREIGN KEY (student_id)  REFERENCES students(student_id) ON DELETE CASCADE,
                     FOREIGN KEY (course_code) REFERENCES courses(code) ON DELETE CASCADE
@@ -65,9 +70,9 @@ public class DatabaseManager {
 
             st.execute("""
                 CREATE TABLE IF NOT EXISTS grade_scale (
-                    letter      TEXT PRIMARY KEY,
-                    min_score   REAL NOT NULL,
-                    grade_point REAL NOT NULL
+                    letter         TEXT PRIMARY KEY,
+                    min_score      REAL NOT NULL,
+                    interpretation TEXT NOT NULL
                 )
                 """);
 
@@ -91,17 +96,14 @@ public class DatabaseManager {
                 )
                 """);
 
-            // Default grading scale (you can change these numbers later)
+            // UMaT grading scale (Students' Handbook, Section 16.1)
             st.execute("""
-                INSERT OR IGNORE INTO grade_scale (letter, min_score, grade_point) VALUES
-                    ('A', 80, 4.0),
-                    ('B+', 75, 3.5),
-                    ('B', 70, 3.0),
-                    ('C+', 65, 2.5),
-                    ('C', 60, 2.0),
-                    ('D+', 55, 1.5),
-                    ('D', 50, 1.0),
-                    ('F', 0, 0.0)
+                INSERT OR IGNORE INTO grade_scale (letter, min_score, interpretation) VALUES
+                    ('A', 80, 'Excellent'),
+                    ('B', 70, 'Very Good'),
+                    ('C', 60, 'Good'),
+                    ('D', 50, 'Pass'),
+                    ('F', 0, 'Fail')
                 """);
 
         } catch (SQLException e) {
