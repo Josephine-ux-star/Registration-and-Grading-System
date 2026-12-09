@@ -40,7 +40,7 @@ public class IndexNumberGenerator {
     private static final Map<String, Integer> REAL_PROGRAMME_CODES = new HashMap<>();
 
     static {
-        // REAL_PROGRAMME_CODES.put("BSc Computer Science and Engineering", 41);
+        REAL_PROGRAMME_CODES.put("BSc Mathematics with Finance", 41);
     }
 
     private final StudentDao dao = new StudentDao();

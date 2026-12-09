@@ -78,12 +78,24 @@ public class ProgrammeCatalog {
                 "Certificate in Network and Systems Administration",
                 "Certificate in Software Development"));
 
-        // programmes that are only offered at the Essikado (Sekondi-Takoradi) campus
+        // Essikado campus (Sekondi-Takoradi): the full list from Section 11.2 of the handbook.
+        // Some of these programmes are also offered at Tarkwa under the faculties above.
         BY_FACULTY.put("School of Railways and Infrastructure Development (SRID)", List.of(
+                "BSc Geomatic Engineering",
+                "BSc Geological Engineering",
+                "BSc Environmental and Safety Engineering",
+                "BSc Mechanical Engineering",
+                "BSc Electrical and Electronic Engineering",
+                "BSc Computer Science and Engineering",
                 "BSc Mathematics with Finance",
                 "BSc Civil Engineering",
                 "BSc Data Science and Analytics",
                 "BSc Transport Planning and Management",
+                "Diploma in Plant and Maintenance Engineering",
+                "Diploma in Electrical and Electronic Engineering",
+                "Certificate in Survey and Mapping",
+                "Certificate in Occupational Health and Safety",
+                "Certificate in Geological Assistantship",
                 "Certificate in Geotechnical Technology",
                 "Certificate in Railway Planning and Operations"));
     }
@@ -96,6 +108,7 @@ public class ProgrammeCatalog {
         return BY_FACULTY.getOrDefault(faculty, List.of());
     }
 
+    /** The first faculty that lists the programme (shared programmes belong to their Tarkwa faculty). */
     public static String facultyOf(String programme) {
         for (Map.Entry<String, List<String>> entry : BY_FACULTY.entrySet()) {
             if (entry.getValue().contains(programme)) {

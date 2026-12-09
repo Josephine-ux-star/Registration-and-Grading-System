@@ -89,7 +89,11 @@ public class StudentImporter {
                     continue;
                 }
                 if (index.isEmpty()) {
-                    index = generator.next(programme, level);
+                    String campus = field(fields, 5).toLowerCase();
+                    boolean essikado = campus.isEmpty()
+                            ? IndexNumberGenerator.SRID.equals(ProgrammeCatalog.facultyOf(programme))
+                            : campus.contains("essikado") || campus.contains("sri");
+                    index = generator.next(programme, level, essikado);
                 } else if (!IndexNumberGenerator.FORMAT.matcher(index).matches()) {
                     problems.add("Row " + row + ": the index number must look like SRI.41.008.001.26");
                     continue;
