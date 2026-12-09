@@ -17,7 +17,10 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import rgs.db.DatabaseManager;
+import rgs.model.User;
+import rgs.service.Session;
 import rgs.ui.DashboardView;
+import rgs.ui.LoginView;
 import rgs.ui.PlaceholderView;
 import rgs.ui.StudentsView;
 
@@ -48,32 +51,65 @@ public class App extends Application {
     private static final String ICON_RESULTS =
             "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z";
 
-    private final StackPane content = new StackPane();
+    private Stage stage;
+    private StackPane content;
     private final List<Button> navButtons = new ArrayList<>();
 
     @Override
-    public void start(Stage stage) {
+    public void start(Stage primaryStage) {
         DatabaseManager.initialize();
-
-        BorderPane root = new BorderPane();
-        root.setLeft(buildSidebar());
-        root.setCenter(buildCenter());
-
-        Scene scene = new Scene(root, 1100, 700);
-        scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
+        stage = primaryStage;
 
         InputStream iconStream = App.class.getResourceAsStream("/umat-logo.png");
         if (iconStream != null) {
             stage.getIcons().add(new Image(iconStream));
         }
 
+        showLogin();
+        stage.show();
+    }
+
+    // ---------- Sign-in screen ----------
+
+    private void showLogin() {
+        Session.logout();
+
+        Scene scene = new Scene(new LoginView(this::showMainWindow), 900, 600);
+        addStyles(scene);
+
+        stage.setTitle(SHORT_NAME + " Registration and Grading System | Sign in");
+        stage.setMinWidth(800);
+        stage.setMinHeight(560);
+        stage.setScene(scene);
+        stage.sizeToScene();
+        stage.centerOnScreen();
+    }
+
+    // ---------- Main window (after signing in) ----------
+
+    private void showMainWindow() {
+        content = new StackPane();
+        navButtons.clear();
+
+        BorderPane root = new BorderPane();
+        root.setLeft(buildSidebar());
+        root.setCenter(buildCenter());
+
+        Scene scene = new Scene(root, 1100, 700);
+        addStyles(scene);
+
         stage.setTitle(SHORT_NAME + " Registration and Grading System");
         stage.setMinWidth(900);
         stage.setMinHeight(600);
         stage.setScene(scene);
-        stage.show();
+        stage.sizeToScene();
+        stage.centerOnScreen();
 
         navButtons.get(0).fire(); // open the Dashboard first
+    }
+
+    private void addStyles(Scene scene) {
+        scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
     }
 
     /** The page area: a faded crest in the middle, with the current page on top of it. */
@@ -140,15 +176,31 @@ public class App extends Application {
         header.getChildren().addAll(title, divider, subtitle, school);
 
         // ----- navigation -----
+        String studentsLabel = Session.isStudent() ? "My Profile" : "Students";
         VBox nav = new VBox(6,
                 navButton("Dashboard", ICON_DASHBOARD, DashboardView::new),
-                navButton("Students", ICON_STUDENTS, StudentsView::new),
+                navButton(studentsLabel, ICON_STUDENTS, StudentsView::new),
                 navButton("Courses", ICON_COURSES, () -> new PlaceholderView("Courses")),
                 navButton("Registration", ICON_REGISTRATION, () -> new PlaceholderView("Course Registration")),
                 navButton("Results & CWA", ICON_RESULTS, () -> new PlaceholderView("Results & CWA")));
         nav.setPadding(new Insets(18, 16, 0, 16));
 
-        // ----- footer: motto -----
+        // ----- footer: who is signed in, sign out, motto -----
+        User user = Session.current();
+        Label userName = new Label(user.username());
+        userName.getStyleClass().add("user-name");
+        Label userRole = new Label(roleLabel(user.role()));
+        userRole.getStyleClass().add("user-role");
+
+        Button signOut = new Button("Sign out");
+        signOut.getStyleClass().add("logout-button");
+        signOut.setMaxWidth(Double.MAX_VALUE);
+        signOut.setOnAction(e -> showLogin());
+        VBox.setMargin(signOut, new Insets(8, 0, 0, 0));
+
+        VBox userBox = new VBox(2, userName, userRole, signOut);
+        userBox.getStyleClass().add("user-box");
+
         Label motto = new Label("\"" + MOTTO + "\"");
         motto.getStyleClass().add("motto");
         motto.setWrapText(true);
@@ -156,7 +208,7 @@ public class App extends Application {
         motto.setAlignment(Pos.CENTER);
         motto.setMaxWidth(Double.MAX_VALUE);
 
-        VBox footer = new VBox(motto);
+        VBox footer = new VBox(14, userBox, motto);
         footer.getStyleClass().add("sidebar-footer");
 
         Region spacer = new Region();
@@ -165,6 +217,14 @@ public class App extends Application {
         VBox sidebar = new VBox(header, nav, spacer, footer);
         sidebar.getStyleClass().add("sidebar");
         return sidebar;
+    }
+
+    private String roleLabel(String role) {
+        return switch (role) {
+            case "ADMIN" -> "Administrator";
+            case "LECTURER" -> "Lecturer";
+            default -> "Student";
+        };
     }
 
     private Button navButton(String text, String iconShape, Supplier<Node> view) {

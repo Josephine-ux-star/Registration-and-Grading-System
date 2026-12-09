@@ -285,3 +285,104 @@
 .nav-button.active .nav-icon, .nav-button.active:hover .nav-icon {
     -fx-background-color: #08502b;
 }
+
+/* ===== Sign-in screen ===== */
+.login-left {
+    -fx-background-color: linear-gradient(to bottom, #0b6b3a 0%, #08502b 50%, #063d21 100%);
+    -fx-padding: 40;
+    -fx-min-width: 380;
+    -fx-pref-width: 380;
+}
+
+.login-right {
+    -fx-background-color: #f5f7f4;
+}
+
+.login-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -umat-green-dark;
+}
+
+.form-label {
+    -fx-text-fill: #3d4d44;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.input-field {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #cfd9d2;
+    -fx-padding: 10 12 10 12;
+}
+
+.input-field:focused {
+    -fx-border-color: -umat-green;
+}
+
+.error-text {
+    -fx-text-fill: -umat-red;
+    -fx-font-size: 12px;
+}
+
+/* ===== Signed-in user box (sidebar) ===== */
+.user-box {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+}
+
+.user-name {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.user-role {
+    -fx-text-fill: -umat-gold;
+    -fx-font-size: 11px;
+}
+
+.logout-button {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.26);
+}
+
+/* ===== Cleaner tables ===== */
+.table-view .column-header .label {
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 0 0 8;
+}
+
+.table-view .table-cell {
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 8 0 8;
+}
+
+.table-view .table-row-cell {
+    -fx-table-cell-border-color: transparent;
+    -fx-border-color: transparent transparent #edf1ee transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f8faf8;
+}
+
+.table-view .table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #cfe9d9;
+}

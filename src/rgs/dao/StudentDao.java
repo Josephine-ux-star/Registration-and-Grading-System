@@ -94,6 +94,62 @@ public class StudentDao {
         return list;
     }
 
+    /** All index numbers that begin with the given prefix (used to find the next free number). */
+    public List<String> idsStartingWith(String prefix) throws SQLException {
+        String sql = "SELECT student_id FROM students WHERE student_id LIKE ?";
+        List<String> ids = new ArrayList<>();
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, prefix + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ids.add(rs.getString(1));
+                }
+            }
+        }
+        return ids;
+    }
+
+    /** True if a student with the same name, programme and level is already registered. */
+    public boolean existsSimilar(String name, String programme, int level) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM students WHERE LOWER(name) = LOWER(?) AND program = ? AND level = ?";
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, name);
+            ps.setString(2, programme);
+            ps.setInt(3, level);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1) > 0;
+            }
+        }
+    }
+
+    /** Changes a student's index number everywhere it is used (registrations, results, login account). */
+    public void changeId(String oldId, String newId) throws SQLException {
+        try (Connection c = DatabaseManager.getConnection()) {
+            try (java.sql.Statement st = c.createStatement()) {
+                st.execute("PRAGMA foreign_keys = OFF"); // the number is changed in all tables below
+            }
+            c.setAutoCommit(false);
+            try {
+                for (String sql : new String[]{
+                        "UPDATE enrollments SET student_id = ? WHERE student_id = ?",
+                        "UPDATE users SET student_id = ? WHERE student_id = ?",
+                        "UPDATE students SET student_id = ? WHERE student_id = ?"}) {
+                    try (PreparedStatement ps = c.prepareStatement(sql)) {
+                        ps.setString(1, newId);
+                        ps.setString(2, oldId);
+                        ps.executeUpdate();
+                    }
+                }
+                c.commit();
+            } catch (SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        }
+    }
     private Student map(ResultSet rs) throws SQLException {
         return new Student(
                 rs.getString("student_id"),
