@@ -2,6 +2,7 @@ package rgs.db;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -37,7 +38,9 @@ public class DatabaseManager {
                     code         TEXT PRIMARY KEY,
                     title        TEXT NOT NULL,
                     credit_hours INTEGER NOT NULL CHECK (credit_hours > 0),
-                    capacity     INTEGER NOT NULL CHECK (capacity > 0)
+                    capacity     INTEGER NOT NULL CHECK (capacity > 0),
+                    level        INTEGER NOT NULL DEFAULT 100 CHECK (level IN (100, 200, 300, 400)),
+                    semester     INTEGER NOT NULL DEFAULT 1 CHECK (semester IN (1, 2))
                 )
                 """);
 
@@ -106,8 +109,30 @@ public class DatabaseManager {
                     ('F', 0, 'Fail')
                 """);
 
+            // databases created before level/semester existed get the two columns added
+            addColumnIfMissing(conn, "courses", "level", "INTEGER NOT NULL DEFAULT 100");
+            addColumnIfMissing(conn, "courses", "semester", "INTEGER NOT NULL DEFAULT 1");
+
         } catch (SQLException e) {
             throw new RuntimeException("Could not set up the database", e);
+        }
+    }
+
+    private static void addColumnIfMissing(Connection conn, String table, String column,
+                                           String definition) throws SQLException {
+        boolean found = false;
+        try (Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery("PRAGMA table_info(" + table + ")")) {
+            while (rs.next()) {
+                if (column.equalsIgnoreCase(rs.getString("name"))) {
+                    found = true;
+                }
+            }
+        }
+        if (!found) {
+            try (Statement st = conn.createStatement()) {
+                st.execute("ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition);
+            }
         }
     }
 }

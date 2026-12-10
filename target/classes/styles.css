@@ -386,3 +386,16 @@
 .table-view .table-row-cell:selected {
     -fx-background-color: #cfe9d9;
 }
+
+/* ===== Lists (prerequisite checklist) ===== */
+.list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #cfd9d2;
+    -fx-border-radius: 8;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: #cfe9d9;
+    -fx-text-fill: -umat-green-dark;
+}
