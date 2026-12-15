@@ -399,3 +399,64 @@
     -fx-background-color: #cfe9d9;
     -fx-text-fill: -umat-green-dark;
 }
+
+/* ===== Registration page ===== */
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -umat-green-dark;
+}
+
+.status-ok {
+    -fx-text-fill: -umat-green;
+    -fx-font-weight: bold;
+}
+
+.status-warn {
+    -fx-text-fill: #b45309;
+    -fx-font-weight: bold;
+}
+
+.combo-box {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #cfd9d2;
+    -fx-background-color: white;
+}
+
+/* ===== Results page ===== */
+.card-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -umat-green;
+}
+
+.transparent-scroll,
+.transparent-scroll > .viewport {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #e6efe9;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 6 16 6 16;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -umat-green;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: -umat-green-dark;
+    -fx-font-weight: bold;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: white;
+}

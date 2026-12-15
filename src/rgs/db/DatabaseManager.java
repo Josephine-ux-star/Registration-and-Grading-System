@@ -112,6 +112,7 @@ public class DatabaseManager {
             // databases created before level/semester existed get the two columns added
             addColumnIfMissing(conn, "courses", "level", "INTEGER NOT NULL DEFAULT 100");
             addColumnIfMissing(conn, "courses", "semester", "INTEGER NOT NULL DEFAULT 1");
+            addColumnIfMissing(conn, "courses", "programme", "TEXT");
 
         } catch (SQLException e) {
             throw new RuntimeException("Could not set up the database", e);

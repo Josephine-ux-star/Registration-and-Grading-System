@@ -24,6 +24,8 @@ import rgs.ui.LoginView;
 import rgs.ui.PlaceholderView;
 import rgs.ui.StudentsView;
 import rgs.ui.CoursesView;
+import rgs.ui.RegistrationView;
+import rgs.ui.ResultsView;
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -182,8 +184,8 @@ public class App extends Application {
                 navButton("Dashboard", ICON_DASHBOARD, DashboardView::new),
                 navButton(studentsLabel, ICON_STUDENTS, StudentsView::new),
                 navButton("Courses", ICON_COURSES, CoursesView::new),
-                navButton("Registration", ICON_REGISTRATION, () -> new PlaceholderView("Course Registration")),
-                navButton("Results & CWA", ICON_RESULTS, () -> new PlaceholderView("Results & CWA")));
+                navButton("Registration", ICON_REGISTRATION, RegistrationView::new),
+                navButton("Results & CWA", ICON_RESULTS, ResultsView::new));
         nav.setPadding(new Insets(18, 16, 0, 16));
 
         // ----- footer: who is signed in, sign out, motto -----

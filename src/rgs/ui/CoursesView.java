@@ -27,17 +27,22 @@ import javafx.scene.layout.VBox;
 import rgs.dao.AuditDao;
 import rgs.dao.CourseDao;
 import rgs.model.Course;
+import rgs.model.ProgrammeCatalog;
 import rgs.service.Session;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 
 public class CoursesView extends VBox {
+
+    private static final String ALL_PROGRAMMES = "All programmes";
 
     private final CourseDao dao = new CourseDao();
     private final AuditDao audit = new AuditDao();
@@ -137,14 +142,18 @@ public class CoursesView extends VBox {
             List<String> list = prerequisites.get(c.getCode());
             return list == null || list.isEmpty() ? "-" : String.join(", ", list);
         }));
+        table.getColumns().add(column("Programme",
+                c -> c.getProgramme() == null ? ALL_PROGRAMMES : c.getProgramme()));
 
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
         // widths for each column in order: {minimum, preferred}
-        double[][] widths = {{80, 90}, {220, 340}, {80, 80}, {70, 70}, {95, 95}, {90, 90}, {130, 160}};
+        double[][] widths = {{80, 90}, {200, 300}, {80, 80}, {70, 70}, {95, 95}, {90, 90},
+                {120, 150}, {150, 230}};
         for (int i = 0; i < widths.length; i++) {
             table.getColumns().get(i).setMinWidth(widths[i][0]);
             table.getColumns().get(i).setPrefWidth(widths[i][1]);
         }
+
         table.setPlaceholder(new Label(admin
                 ? "No courses yet. Click \"+ Add Course\" to create one."
                 : "No courses have been created yet."));
@@ -215,7 +224,7 @@ public class CoursesView extends VBox {
         if (!admin || selected == null) {
             return;
         }
-        int registrations = 0;
+        int registrations;
         try {
             registrations = dao.registrationCount(selected.getCode());
         } catch (SQLException e) {
@@ -278,11 +287,17 @@ public class CoursesView extends VBox {
         levelBox.setPromptText("Choose level");
         ComboBox<Integer> semesterBox = new ComboBox<>(FXCollections.observableArrayList(1, 2));
         semesterBox.setPromptText("Choose semester");
-        TextField capacityField = new TextField("60");
+        TextField capacityField = new TextField("100");
         capacityField.setPromptText("Number of seats");
 
+        List<String> programmeChoices = new ArrayList<>();
+        programmeChoices.add(ALL_PROGRAMMES);
+        programmeChoices.addAll(allProgrammes());
+        ComboBox<String> programmeBox = new ComboBox<>(FXCollections.observableArrayList(programmeChoices));
+        programmeBox.setValue(ALL_PROGRAMMES);
+
         ListView<Choice> prerequisiteList = new ListView<>();
-        prerequisiteList.setPrefHeight(150);
+        prerequisiteList.setPrefHeight(120);
         prerequisiteList.setPlaceholder(new Label("No other courses yet"));
         prerequisiteList.setCellFactory(CheckBoxListCell.forListView(Choice::selectedProperty));
         for (Course c : allCourses) {
@@ -299,8 +314,8 @@ public class CoursesView extends VBox {
         errorLabel.setWrapText(true);
 
         for (Region field : new Region[]{codeField, titleField, creditsBox, levelBox, semesterBox,
-                capacityField, prerequisiteList}) {
-            field.setPrefWidth(360);
+                capacityField, programmeBox, prerequisiteList}) {
+            field.setPrefWidth(380);
         }
 
         if (editing) {
@@ -311,6 +326,7 @@ public class CoursesView extends VBox {
             levelBox.setValue(existing.getLevel());
             semesterBox.setValue(existing.getSemester());
             capacityField.setText(String.valueOf(existing.getCapacity()));
+            programmeBox.setValue(existing.getProgramme() == null ? ALL_PROGRAMMES : existing.getProgramme());
         }
 
         GridPane grid = new GridPane();
@@ -322,6 +338,8 @@ public class CoursesView extends VBox {
         grid.add(codeField, 1, r++);
         grid.add(new Label("Course Title"), 0, r);
         grid.add(titleField, 1, r++);
+        grid.add(new Label("Programme"), 0, r);
+        grid.add(programmeBox, 1, r++);
         grid.add(new Label("Credit Hours"), 0, r);
         grid.add(creditsBox, 1, r++);
         grid.add(new Label("Level"), 0, r);
@@ -388,15 +406,25 @@ public class CoursesView extends VBox {
                 }
             }
             String code = editing ? existing.getCode() : normaliseCode(codeField.getText());
+            String programme = ALL_PROGRAMMES.equals(programmeBox.getValue()) ? null : programmeBox.getValue();
             return new Course(code, titleField.getText().trim(), creditsBox.getValue(),
                     Integer.parseInt(capacityField.getText().trim()), levelBox.getValue(),
-                    semesterBox.getValue());
+                    semesterBox.getValue(), programme);
         });
 
         return dialog.showAndWait();
     }
 
     // ---------- Helpers ----------
+
+    /** Every programme once, even if it is listed under more than one faculty. */
+    private static List<String> allProgrammes() {
+        Set<String> programmes = new LinkedHashSet<>();
+        for (String faculty : ProgrammeCatalog.faculties()) {
+            programmes.addAll(ProgrammeCatalog.programmesIn(faculty));
+        }
+        return new ArrayList<>(programmes);
+    }
 
     /** "ce251" or "ce 251" becomes "CE 251"; returns null if it is not a valid code. */
     private static String normaliseCode(String raw) {

@@ -7,19 +7,25 @@ public class Course {
     private int capacity;
     private int level;
     private int semester;
+    private String programme; // null means the course is offered to every programme
 
-    public Course(String code, String title, int creditHours, int capacity, int level, int semester) {
+    public Course(String code, String title, int creditHours, int capacity,
+                  int level, int semester, String programme) {
         this.code = code;
         this.title = title;
         this.creditHours = creditHours;
         this.capacity = capacity;
         this.level = level;
         this.semester = semester;
+        this.programme = programme;
     }
 
-    // keeps older test code working: level 100, first semester
+    public Course(String code, String title, int creditHours, int capacity, int level, int semester) {
+        this(code, title, creditHours, capacity, level, semester, null);
+    }
+
     public Course(String code, String title, int creditHours, int capacity) {
-        this(code, title, creditHours, capacity, 100, 1);
+        this(code, title, creditHours, capacity, 100, 1, null);
     }
 
     public String getCode() { return code; }
@@ -28,12 +34,14 @@ public class Course {
     public int getCapacity() { return capacity; }
     public int getLevel() { return level; }
     public int getSemester() { return semester; }
+    public String getProgramme() { return programme; }
 
     public void setTitle(String title) { this.title = title; }
     public void setCreditHours(int creditHours) { this.creditHours = creditHours; }
     public void setCapacity(int capacity) { this.capacity = capacity; }
     public void setLevel(int level) { this.level = level; }
     public void setSemester(int semester) { this.semester = semester; }
+    public void setProgramme(String programme) { this.programme = programme; }
 
     @Override
     public String toString() {

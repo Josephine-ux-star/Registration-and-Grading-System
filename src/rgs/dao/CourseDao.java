@@ -16,8 +16,8 @@ import java.util.Map;
 public class CourseDao {
 
     public void add(Course c) throws SQLException {
-        String sql = "INSERT INTO courses (code, title, credit_hours, capacity, level, semester) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO courses (code, title, credit_hours, capacity, level, semester, programme) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, c.getCode());
@@ -26,13 +26,14 @@ public class CourseDao {
             ps.setInt(4, c.getCapacity());
             ps.setInt(5, c.getLevel());
             ps.setInt(6, c.getSemester());
+            ps.setString(7, c.getProgramme());
             ps.executeUpdate();
         }
     }
 
     public void update(Course c) throws SQLException {
-        String sql = "UPDATE courses SET title = ?, credit_hours = ?, capacity = ?, level = ?, semester = ? "
-                + "WHERE code = ?";
+        String sql = "UPDATE courses SET title = ?, credit_hours = ?, capacity = ?, level = ?, "
+                + "semester = ?, programme = ? WHERE code = ?";
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, c.getTitle());
@@ -40,7 +41,8 @@ public class CourseDao {
             ps.setInt(3, c.getCapacity());
             ps.setInt(4, c.getLevel());
             ps.setInt(5, c.getSemester());
-            ps.setString(6, c.getCode());
+            ps.setString(6, c.getProgramme());
+            ps.setString(7, c.getCode());
             ps.executeUpdate();
         }
     }
@@ -172,6 +174,7 @@ public class CourseDao {
                 rs.getInt("credit_hours"),
                 rs.getInt("capacity"),
                 rs.getInt("level"),
-                rs.getInt("semester"));
+                rs.getInt("semester"),
+                rs.getString("programme"));
     }
 }

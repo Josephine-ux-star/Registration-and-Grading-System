@@ -8,10 +8,11 @@ import java.sql.SQLException;
 
 /**
  * Adds (or corrects) the real Level 200, first-semester courses of BSc Computer Science and Engineering.
- * If a course already exists, its title, credit hours, level and semester are corrected.
+ * If a course already exists, its title, credit hours, level, semester and programme are corrected.
  */
 public class SeedUmatCourses {
 
+    private static final String PROGRAMME = "BSc Computer Science and Engineering";
     private static final int LEVEL = 200;
     private static final int SEMESTER = 1;
     private static final int CAPACITY = 100;
@@ -21,7 +22,7 @@ public class SeedUmatCourses {
         CourseDao dao = new CourseDao();
 
         // code, title, credit hours
-        save(dao, "CE 251", "General Psychology", 1);
+        save(dao, "CE 251", "General Psychology", 3);
         save(dao, "CE 265", "Differential Equations", 3);
         save(dao, "CE 271", "Computer Architecture and Organisation", 3);
         save(dao, "CE 273", "Computer Graphics", 2);
@@ -32,7 +33,7 @@ public class SeedUmatCourses {
     }
 
     private static void save(CourseDao dao, String code, String title, int credits) throws SQLException {
-        Course course = new Course(code, title, credits, CAPACITY, LEVEL, SEMESTER);
+        Course course = new Course(code, title, credits, CAPACITY, LEVEL, SEMESTER, PROGRAMME);
         if (dao.findByCode(code) == null) {
             dao.add(course);
             System.out.println("Added   " + course);
